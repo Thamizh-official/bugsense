@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>W3Schools AI - Tryit Editor & Interactive Tutorials</title>
+  <link rel="stylesheet" href="index.css">
+</head>
+<body>
+  <div class="app-container">
+    
+    <!-- Top Brand Header Bar (Standard W3Schools Topbar) -->
+    <header class="w3-topbar">
+      <div class="w3-topbar-left">
+        <a href="#" class="w3-logo" onclick="switchTab('tutorials')">
+          <div class="w3-logo-icon">w3</div>
+          <span>schools<strong class="logo-ai">.ai</strong></span>
+        </a>
+        <div class="w3-topbar-links">
+          <button class="nav-tab active" data-tab="tutorials">Tutorials</button>
+          <button class="nav-tab" data-tab="workspace">Tryit Editor</button>
+          <button class="nav-tab" data-tab="challenges">AI Labs</button>
+          <button class="nav-tab" data-tab="analytics">My Profile</button>
+        </div>
+      </div>
+      <div class="w3-topbar-right">
+        <div class="xp-display">
+          <span>XP Rank: </span><strong id="user-level">Level 3</strong>
+          <span class="divider">|</span>
+          <span class="user-xp">450 XP</span>
+        </div>
+        <div class="avatar-circle">T</div>
+      </div>
+    </header>
+    
+    <!-- Secondary W3 Lang Navigation Bar -->
+    <nav class="w3-subtopbar">
+      <div class="w3-subtopbar-scroll">
+        <button class="subnav-link active" data-lang="html" onclick="selectTutorialLanguage('html')">HTML</button>
+        <button class="subnav-link" data-lang="css" onclick="selectTutorialLanguage('css')">CSS</button>
+        <button class="subnav-link" data-lang="javascript" onclick="selectTutorialLanguage('javascript')">JavaScript</button>
+        <button class="subnav-link" data-lang="python" onclick="selectTutorialLanguage('python')">Python</button>
+        <button class="subnav-link" data-lang="sql" onclick="selectTutorialLanguage('sql')">SQL</button>
+        <button class="subnav-link" data-lang="r" onclick="selectTutorialLanguage('r')">R</button>
+        <button class="subnav-link" data-lang="java" onclick="selectTutorialLanguage('java')">Java</button>
+        <button class="subnav-link" data-lang="cpp" onclick="selectTutorialLanguage('cpp')">C++</button>
+        <button class="subnav-link" data-lang="c" onclick="selectTutorialLanguage('c')">C</button>
+        <button class="subnav-link" data-lang="csharp" onclick="selectTutorialLanguage('csharp')">C#</button>
+        <button class="subnav-link" data-lang="typescript" onclick="selectTutorialLanguage('typescript')">TypeScript</button>
+        <button class="subnav-link" data-lang="matlab" onclick="selectTutorialLanguage('matlab')">MATLAB</button>
+        <button class="subnav-link" data-lang="kotlin" onclick="selectTutorialLanguage('kotlin')">Kotlin</button>
+        <button class="subnav-link" data-lang="swift" onclick="selectTutorialLanguage('swift')">Swift</button>
+        <button class="subnav-link" data-lang="php" onclick="selectTutorialLanguage('php')">PHP</button>
+      </div>
+    </nav>
+    
+    <!-- Main Workspace Container -->
+    <main class="w3-main-container">
+      
+      <!-- Tab 1: W3 Tutorial Portal -->
+      <section id="tutorials" class="tab-content active">
+        <div class="tutorial-portal-layout">
+          
+          <!-- Left Sidebar Chapters (Classic W3 Sidebar) -->
+          <aside class="w3-left-sidebar">
+            <h2 class="sidebar-title">HTML</h2>
+            <div class="sidebar-links-group" id="sidebar-html-chapters"></div>
+            
+            <h2 class="sidebar-title">CSS</h2>
+            <div class="sidebar-links-group" id="sidebar-css-chapters"></div>
+            
+            <h2 class="sidebar-title">JavaScript</h2>
+            <div class="sidebar-links-group" id="sidebar-javascript-chapters"></div>
+            
+            <h2 class="sidebar-title">Python</h2>
+            <div class="sidebar-links-group" id="sidebar-python-chapters"></div>
+            
+            <h2 class="sidebar-title">SQL</h2>
+            <div class="sidebar-links-group" id="sidebar-sql-chapters"></div>
+ 
+            <h2 class="sidebar-title">R</h2>
+            <div class="sidebar-links-group" id="sidebar-r-chapters"></div>
+ 
+            <h2 class="sidebar-title">Java</h2>
+            <div class="sidebar-links-group" id="sidebar-java-chapters"></div>
+ 
+            <h2 class="sidebar-title">C++</h2>
+            <div class="sidebar-links-group" id="sidebar-cpp-chapters"></div>
+ 
+            <h2 class="sidebar-title">C</h2>
+            <div class="sidebar-links-group" id="sidebar-c-chapters"></div>
+ 
+            <h2 class="sidebar-title">C#</h2>
+            <div class="sidebar-links-group" id="sidebar-csharp-chapters"></div>
+ 
+            <h2 class="sidebar-title">TypeScript</h2>
+            <div class="sidebar-links-group" id="sidebar-typescript-chapters"></div>
+ 
+            <h2 class="sidebar-title">MATLAB</h2>
+            <div class="sidebar-links-group" id="sidebar-matlab-chapters"></div>
+ 
+            <h2 class="sidebar-title">Kotlin</h2>
+            <div class="sidebar-links-group" id="sidebar-kotlin-chapters"></div>
+ 
+            <h2 class="sidebar-title">Swift</h2>
+            <div class="sidebar-links-group" id="sidebar-swift-chapters"></div>
+ 
+            <h2 class="sidebar-title">PHP</h2>
+            <div class="sidebar-links-group" id="sidebar-php-chapters"></div>
+          </aside>
+ 
+          <!-- Middle / Right Tutorial Content Frame -->
+          <div class="w3-content-wrapper">
+            <!-- Nav buttons top -->
+            <div class="content-nav-bar">
+              <button class="nav-btn-w3" onclick="navigateChapter(-1)">&lt; Previous</button>
+              <button class="nav-btn-w3" onclick="navigateChapter(1)">Next &gt;</button>
+            </div>
+            
+            <div class="w3-main-content-card" id="tutorial-display-content">
+              <!-- Dynamically populated via JS -->
+            </div>
+ 
+            <!-- Nav buttons bottom -->
+            <div class="content-nav-bar" style="margin-top: 2rem; border-top: 1px solid var(--w3-border); padding-top: 1.5rem;">
+              <button class="nav-btn-w3" onclick="navigateChapter(-1)">&lt; Previous</button>
+              <button class="nav-btn-w3" onclick="navigateChapter(1)">Next &gt;</button>
+            </div>
+          </div>
+        </div>
+      </section>
+ 
+      <!-- Tab 2: W3 Tryit Editor (Workspace Sandbox) -->
+      <section id="workspace" class="tab-content">
+        <div class="tryit-editor-layout">
+          
+          <!-- Top Editor Utility Ribbon -->
+          <div class="tryit-ribbon">
+            <div class="ribbon-left">
+              <select class="ribbon-lang-select" id="editor-lang-select" onchange="handleLangChange()">
+                <option value="javascript">JavaScript</option>
+                <option value="python">Python</option>
+                <option value="r">R</option>
+                <option value="html">HTML (Web Markup)</option>
+                <option value="css">CSS (Web Styling)</option>
+                <option value="sql">SQL (Database)</option>
+                <option value="java">Java</option>
+                <option value="cpp">C++</option>
+                <option value="c">C</option>
+                <option value="csharp">C#</option>
+                <option value="typescript">TypeScript</option>
+                <option value="matlab">MATLAB</option>
+                <option value="kotlin">Kotlin</option>
+                <option value="swift">Swift</option>
+                <option value="php">PHP</option>
+              </select>
+              <button class="ribbon-btn run" onclick="runCode()">Run Code ❯</button>
+              <button class="ribbon-btn reset" onclick="resetEditor()">Reset</button>
+            </div>
+            
+            <div class="ribbon-right">
+              <button class="ribbon-btn ai-analyze" onclick="analyzeCode()">
+                <span>🤖</span> AI Diagnostic Analyze
+              </button>
+              <div class="editor-mode-indicator" id="w3-mode-label">HTML Sandbox</div>
+            </div>
+          </div>
+ 
+          <!-- Split Workspace Workspace -->
+          <div class="tryit-split-workspace">
+            
+            <!-- Left Side: Source Editor + Collapsible AI Drawer at Bottom -->
+            <div class="tryit-editor-pane">
+              
+              <!-- Core Code Editor Window -->
+              <div class="code-editor-wrapper">
+                <div class="tryit-editor-header">Source Code:</div>
+                <div class="editor-scroll-container">
+                  <div class="editor-line-numbers" id="editor-line-numbers">1</div>
+                  <div class="editor-textarea-wrapper">
+                    <div id="error-highlight-overlay" class="error-highlight" style="display: none;"></div>
+                    <textarea class="code-textarea" id="code-textarea" spellcheck="false" oninput="syncLineNumbers()" onscroll="syncScroll()"></textarea>
+                  </div>
+                </div>
+              </div>
+ 
+              <!-- Collapsible Bottom AI Diagnostics Drawer -->
+              <div class="ai-drawer" id="w3-ai-drawer">
+                <div class="ai-drawer-header" onclick="toggleAIDrawer()">
+                  <div class="drawer-header-left">
+                    <span class="drawer-indicator">▲</span>
+                    <span>W3Schools AI Code Advisor</span>
+                    <span class="drawer-status-badge healthy" id="w3-drawer-badge">No Bugs Detected</span>
+                  </div>
+                  <div class="drawer-header-right">
+                    <div class="drawer-gauges">
+                      <span>Syntax: <strong id="gauge-syntax" class="healthy">100%</strong></span>
+                      <span class="gauge-spacer">|</span>
+                      <span>Logic: <strong id="gauge-logic" class="healthy">100%</strong></span>
+                      <span class="gauge-spacer">|</span>
+                      <span>Performance: <strong id="gauge-performance" class="healthy">100%</strong></span>
+                    </div>
+                  </div>
+                </div>
+                
+                <div class="ai-drawer-body">
+                  <!-- Student Friendly Alert Box -->
+                  <div id="student-alert-container" style="display: none; margin-bottom: 1rem;"></div>
+ 
+                  <div class="ai-drawer-tabs">
+                    <div class="ai-tabs-menu">
+                      <button class="ai-tab-btn active" data-ai-tab="hints">Smart Hints</button>
+                      <button class="ai-tab-btn" data-ai-tab="explainer">Line Explainer</button>
+                      <button class="ai-tab-btn" data-ai-tab="complexity">Big O Complexity</button>
+                    </div>
+                    <div class="ai-tabs-content-box">
+                      <!-- Pane 1: Hints -->
+                      <div id="ai-pane-hints" class="ai-pane active">
+                        <div class="hint-list" id="hint-list-container">
+                          <div class="info-placeholder-w3">
+                            <p>No errors found in editor. AI Advisor is ready to scan for bugs.</p>
+                          </div>
+                        </div>
+                      </div>
+                      <!-- Pane 2: Explainer -->
+                      <div id="ai-pane-explainer" class="ai-pane">
+                        <div class="line-explanations" id="line-explainer-container">
+                          <div class="info-placeholder-w3">
+                            <p>Select or hover lines in editor to check code line mechanics.</p>
+                          </div>
+                        </div>
+                      </div>
+                      <!-- Pane 3: Complexity -->
+                      <div id="ai-pane-complexity" class="ai-pane">
+                        <div class="complexity-bench" id="complexity-bench-container">
+                          <div class="info-placeholder-w3">
+                            <p>Analyze clean code blocks to run complexity analysis.</p>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+ 
+            <!-- Right Side: Outputs Preview (IFrame / Terminal Console tabs) -->
+            <div class="tryit-result-pane">
+              <div class="tryit-result-header">
+                <span class="result-label">Result:</span>
+                <div class="result-toggle-tabs">
+                  <button class="output-tab-btn active" data-output-tab="console" id="tab-console-btn">Console Output</button>
+                  <button class="output-tab-btn" data-output-tab="preview" id="tab-preview-btn">Web Preview</button>
+                </div>
+              </div>
+              
+              <div class="result-body-frame">
+                <!-- Console View -->
+                <div id="output-pane-console" class="output-pane active">
+                  <div class="terminal-container">
+                    <div class="terminal-header">
+                      <span class="terminal-dot red"></span>
+                      <span class="terminal-dot yellow"></span>
+                      <span class="terminal-dot green"></span>
+                      <span class="terminal-title">bash - compiler simulation</span>
+                    </div>
+                    <div class="terminal-body" id="terminal-stdout">
+                      <div class="terminal-line system">W3Schools AI Sandbox v2.0.0 -- Ready for code execution.</div>
+                      <div class="terminal-line prompt"><span class="cursor">_</span></div>
+                    </div>
+                  </div>
+                </div>
+ 
+                <!-- Web Render Frame -->
+                <div id="output-pane-preview" class="output-pane">
+                  <div class="preview-iframe-container">
+                    <iframe id="live-preview-iframe" sandbox="allow-scripts"></iframe>
+                  </div>
+                </div>
+              </div>
+            </div>
+            
+          </div>
+        </div>
+      </section>
+ 
+      <!-- Tab 3: Curated Challenges (AI Labs) -->
+      <section id="challenges" class="tab-content">
+        <div class="w3-challenges-layout">
+          <div class="challenges-intro">
+            <h2>W3Schools AI Debugging Labs</h2>
+            <p>Develop coding skills by tracking and fixing defects inside our specialized diagnostics test setups. Earn XP to rank up!</p>
+            
+            <div class="challenges-filters">
+              <button class="filter-btn active" data-filter="all">All Labs</button>
+              <button class="filter-btn" data-filter="easy">Easy</button>
+              <button class="filter-btn" data-filter="medium">Medium</button>
+              <button class="filter-btn" data-filter="hard">Hard</button>
+            </div>
+          </div>
+          
+          <div class="challenges-grid" id="challenges-grid"></div>
+        </div>
+      </section>
+ 
+      <!-- Tab 4: Analytics Profile -->
+      <section id="analytics" class="tab-content">
+        <div class="w3-profile-layout">
+          <div class="w3-profile-card">
+            <h2>My Coding Analytics</h2>
+            
+            <div class="w3-metrics-row">
+              <div class="metric-card">
+                <h3>Error Categories Distribution</h3>
+                <svg viewBox="0 0 100 100" class="donut-chart-svg">
+                  <circle cx="50" cy="50" r="40" fill="transparent" stroke="var(--w3-red)" stroke-width="10" stroke-dasharray="251" stroke-dashoffset="60" />
+                  <circle cx="50" cy="50" r="40" fill="transparent" stroke="var(--w3-orange)" stroke-width="10" stroke-dasharray="251" stroke-dashoffset="150" transform="rotate(90 50 50)" />
+                  <circle cx="50" cy="50" r="40" fill="transparent" stroke="var(--w3-blue)" stroke-width="10" stroke-dasharray="251" stroke-dashoffset="200" transform="rotate(220 50 50)" />
+                  <circle cx="50" cy="50" r="30" fill="#ffffff" />
+                  <text x="50" y="53" font-size="8" font-family="var(--w3-font-sans)" font-weight="bold" fill="var(--w3-black)" text-anchor="middle">Defects</text>
+                </svg>
+                <div class="chart-labels">
+                  <span style="color: var(--w3-red);">● Syntax</span>
+                  <span style="color: var(--w3-orange);">● Logic</span>
+                  <span style="color: var(--w3-blue);">● Performance</span>
+                </div>
+              </div>
+ 
+              <div class="metric-card">
+                <h3>Debugging Success Rate</h3>
+                <h1 id="analytics-success-rate">0%</h1>
+                <p>Ratio of analyzed files containing bugs successfully refactored and solved.</p>
+              </div>
+            </div>
+ 
+            <div class="mistakes-log-section">
+              <h3>Archived Diagnostic Log Records</h3>
+              <div class="analytics-logs" id="analytics-logs-archive"></div>
+            </div>
+          </div>
+ 
+          <div class="w3-profile-card">
+            <h2>Developer Skills Radar</h2>
+            <div class="skills-list">
+              <div class="skill-item">
+                <div class="skill-label"><span>Syntax Accuracy</span><span id="skill-val-syntax">60%</span></div>
+                <div class="skill-progress"><div class="skill-bar" id="skill-bar-syntax" style="width: 60%;"></div></div>
+              </div>
+              <div class="skill-item">
+                <div class="skill-label"><span>Logic Diagnostics</span><span id="skill-val-logic">45%</span></div>
+                <div class="skill-progress"><div class="skill-bar" id="skill-bar-logic" style="width: 45%;"></div></div>
+              </div>
+              <div class="skill-item">
+                <div class="skill-label"><span>Complexity Control (Big O)</span><span id="skill-val-complexity">30%</span></div>
+                <div class="skill-progress"><div class="skill-bar" id="skill-bar-complexity" style="width: 30%;"></div></div>
+              </div>
+              <div class="skill-item">
+                <div class="skill-label"><span>Optimization Practices</span><span id="skill-val-optimization">35%</span></div>
+                <div class="skill-progress"><div class="skill-bar" id="skill-bar-optimization" style="width: 35%;"></div></div>
+              </div>
+              <div class="skill-item">
+                <div class="skill-label"><span>Self-Debugging Speed</span><span id="skill-val-speed">50%</span></div>
+                <div class="skill-progress"><div class="skill-bar" id="skill-bar-speed" style="width: 50%;"></div></div>
+              </div>
+            </div>
+ 
+            <div class="mentor-rec-box">
+              <h3>W3Schools AI Recommendation</h3>
+              <p id="mentor-recommendation-box">Initializing metrics updates...</p>
+            </div>
+          </div>
+        </div>
+      </section>
+      
+    </main>
+ 
+    <!-- Global Toast Alerts -->
+    <div class="toast-container" id="toast-container"></div>
+ 
+    <!-- Details Modals -->
+    <div class="modal-overlay" id="modal-overlay">
+      <div class="modal-card">
+        <div class="modal-header">
+          <h3 id="modal-title">Challenge details</h3>
+          <button class="modal-close" onclick="closeModal()">&times;</button>
+        </div>
+        <div class="modal-body" id="modal-body"></div>
+        <div class="modal-footer" id="modal-footer"></div>
+      </div>
+    </div>
+ 
+  </div>
+ 
+  <script src="app.js"></script>
+</body>
+</html>
